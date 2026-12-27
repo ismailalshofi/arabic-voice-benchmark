@@ -29,6 +29,16 @@ function clock(t) {
   const [h, m] = t.split(":").map(Number);
   return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "ص" : "م"}`;
 }
+const COPY_ICON = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>`;
+const codeRow = id => `<span class="coderow"><b class="code" dir="ltr">${id}</b><button type="button" class="copy" id="copy">${COPY_ICON}<span role="status">نسخ</span></button></span>`;
+function bindCopy(id) {
+  const btn = document.getElementById("copy"), label = btn.querySelector("span");
+  btn.onclick = async () => {
+    try { await navigator.clipboard.writeText(id); label.textContent = "انتسخ ✓"; }
+    catch { getSelection().selectAllChildren(document.querySelector(".code")); label.textContent = "انسخه بإيدك"; }
+    setTimeout(() => { label.textContent = "نسخ"; }, 2500);
+  };
+}
 function show(html) { app.innerHTML = html; window.scrollTo(0, 0); }
 
 // ---------- upload ----------
@@ -57,11 +67,34 @@ async function upload(path, blob, type) {
 }
 const uploadJson = (path, data) => upload(path, new Blob([JSON.stringify(data)], { type: "application/json" }), "application/json");
 
+// ---------- how many people took part ----------
+async function showCounts() {
+  // Only two numbers come back. If they don't arrive, the page works without them.
+  const box = document.getElementById("counts");
+  try {
+    let n = { people: 11, clips: 110 };    // demo numbers
+    if (!DEMO) {
+      const res = await fetch(`${CFG.supabaseUrl.replace(/\/+$/, "")}/rest/v1/rpc/study_counts`, {
+        method: "POST", headers: { ...AUTH, "Content-Type": "application/json" }, body: "{}",
+      });
+      if (!res.ok) return;
+      n = await res.json();
+    }
+    if (!(n.people > 0 && n.clips > 0)) return;
+    box.querySelector("[data-clips]").textContent = n.clips;
+    box.querySelector("[data-people]").textContent = n.people;
+    box.hidden = false;
+  } catch { /* the page works without the numbers */ }
+}
+
 // ---------- 1. consent ----------
 function consentScreen() {
   show(`
-    <h1>خمس دقايق من صوتك، لتفهم المساعدات الصوتية العربي أحسن</h1>
-    <p>عم نعمل دراسة صغيرة: هل المساعد الصوتي بيفهم اللهجة متل ما بيفهم الفصحى؟</p>
+    <h1>خمس دقايق من صوتك، لنعرف إذا الذكاء الاصطناعي بيفهم لهجتنا</h1>
+    <p>أهلا، أنا إسماعيل الشوفي، مهندس ذكاء اصطناعي من سوريا. عم إعمل دراسة مفتوحة بتجاوب على سؤال واحد: إذا حجزت موعد بالصوت وحكيت شامي، بينحجز صح متل الفصحى؟</p>
+    <section class="box counts" id="counts" hidden>
+      <dl><div><dd data-clips></dd><dt>تسجيل وصلنا</dt></div><div><dd data-people></dd><dt>شخص شاركوا</dt></div></dl>
+      <p>كل صوت جديد بيخلي النتيجة أدق.</p></section>
     <div class="box"><h2>شو رح تعمل</h2><ul>
       <li>رح تشوف 5 بطاقات، كل وحدة عليها موعد.</li>
       <li>بتسجّل كل بطاقة مرتين: مرة بالفصحى ومرة بلهجتك.</li>
@@ -70,20 +103,24 @@ function consentScreen() {
       <li>التسجيلات بتنحفظ بمكان خاص، وما منطلب اسمك.</li>
       <li>رح تمر على خدمات بتحوّل الصوت لنص، من شركات متل ElevenLabs و Microsoft و OpenAI و Google.</li>
       <li>رح ننشر النتائج كأرقام، وممكن ننشر أمثلة مكتوبة من الجمل.</li>
-      <li>فيك توقف بأي وقت. وإذا بدك نحذف تسجيلاتك، ابعت الرمز اللي بيطلعلك تحت البطاقات للشخص اللي بعتلك الرابط.</li></ul></div>
+      <li>فيك توقف بأي وقت، وفيك تطلب حذف تسجيلاتك من هالصفحة نفسها، بدون ما تحكي مع حدا.</li></ul></div>
     <form class="box" id="f">
       <label class="check"><input type="checkbox" id="adult" required><span>عمري 18 سنة أو أكتر.</span></label>
       <label class="check"><input type="checkbox" id="agree" required><span>موافق تستخدموا تسجيلاتي بالدراسة.</span></label>
+      <label class="check"><input type="checkbox" id="future"><span><b>اختياري:</b> موافق كمان تستخدموا تسجيلاتي بدراسات تانية بالمستقبل عن العربي والذكاء الاصطناعي.</span></label>
       <label class="check"><input type="checkbox" id="publish"><span><b>اختياري:</b> موافق كمان تنشروا تسجيلاتي للعموم ليستفيد منها باحثين تانيين. بعد النشر، ممكن تضل نسخ منها عند غيرنا.</span></label>
       <button class="wide" id="go" disabled>موافق، نبلّش</button>
-    </form>`);
+    </form>
+    <button class="link" id="del">شاركت قبل وبدك تحذف تسجيلاتك؟</button>`);
+  document.getElementById("del").onclick = () => deleteScreen();
+  showCounts();
   const f = document.getElementById("f");
   f.onchange = () => { f.go.disabled = !(f.adult.checked && f.agree.checked); };
-  f.onsubmit = e => { e.preventDefault(); profileScreen(f.publish.checked); };
+  f.onsubmit = e => { e.preventDefault(); profileScreen(f.publish.checked, f.future.checked); };
 }
 
 // ---------- 2. profile ----------
-function profileScreen(publish) {
+function profileScreen(publish, future) {
   const opts = list => `<option value="">اختار</option>` + list.map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
   show(`
     <h1>كم سؤال سريع عنك</h1>
@@ -110,7 +147,7 @@ function profileScreen(publish) {
     };
     try {
       await uploadJson(`${next.id}/profile.json`, {
-        speaker: next.id, ...next.profile, consent: { adult: true, study: true, publish_audio: publish, text_version: 1 },
+        speaker: next.id, ...next.profile, consent: { adult: true, study: true, publish_audio: publish, future_studies: future, text_version: 2 },
         plan, started_at: new Date().toISOString(), browser: navigator.userAgent,
       });
       state = next; save(); cardScreen();
@@ -154,7 +191,10 @@ function cardScreen() {
     ${slip(c)}
     ${order.map(s => `<section class="take ${s}" id="t-${s}"></section>`).join("")}
     <button class="wide" id="next">${state.step + 1 === state.plan.length ? "خلّصت" : "البطاقة الجاية"}</button>
-    <p class="soft" style="margin:14px 0 0">رمزك: <b dir="ltr" class="num">${state.id}</b></p>`);
+    <p class="soft" style="margin:14px 0 0">رمزك: ${codeRow(state.id)}</p>
+    <button class="link" id="del">بدي وقّف واحذف تسجيلاتي</button>`);
+  document.getElementById("del").onclick = () => { if (active) return; stopMic(); deleteScreen(); };
+  bindCopy(state.id);
   document.getElementById("next").onclick = () => {
     if (active) return;
     state.step++; save(); stopMic(); cardScreen();
@@ -278,9 +318,20 @@ async function finishScreen() {
   stopMic();
   show(`<h1>شكراً، خلّصنا!</h1>
     <p>وصلوا تسجيلاتك. إذا بتعرف حدا ممكن يشارك، ابعتله الرابط.</p>
-    <div class="box"><h2>رمزك</h2><p class="code" dir="ltr">${state.id}</p>
-    <p class="soft" style="margin:0">احتفظ فيه. إذا حبيت نحذف تسجيلاتك، ابعته للشخص اللي بعتلك الرابط.</p></div>
+    <button class="wide" id="share">ابعت الرابط لحدا بيحكي شامي</button>
+    <p class="msg ok" id="copied" role="status"></p>
+    <div class="box"><h2>رمزك</h2><p>${codeRow(state.id)}</p>
+    <p class="soft">احتفظ فيه. إذا غيّرت رأيك بعدين، فيك تحذف تسجيلاتك من هالرابط باستخدام الرمز.</p>
+    <button class="ghost wide danger" id="del">احذف تسجيلاتي</button></div>
     <button class="ghost wide" id="again">شخص تاني بدو يسجّل من نفس الجهاز</button>`);
+  bindCopy(state.id);
+  document.getElementById("del").onclick = () => deleteScreen();
+  document.getElementById("share").onclick = async () => {
+    const url = location.origin + location.pathname;
+    if (navigator.share) { try { await navigator.share({ title: document.title, url }); } catch { /* closed */ } return; }
+    const note = document.getElementById("copied");
+    try { await navigator.clipboard.writeText(url); note.textContent = "انتسخ الرابط ✓"; } catch { note.textContent = url; }
+  };
   document.getElementById("again").onclick = () => { state = null; try { localStorage.removeItem(STORE); } catch { /* ignore */ } consentScreen(); };
   if (!state.finished) {
     const done = state;
@@ -289,6 +340,39 @@ async function finishScreen() {
       done.finished = true; if (state === done) save();
     } catch { /* the recordings are already saved; this file is only a summary */ }
   }
+}
+
+// ---------- 5. delete ----------
+function deleteScreen() {
+  // Visitors can't delete files directly. This sends a request, and tools/delete_requests.py carries it out.
+  const mine = state ? state.id : "";
+  show(`<h1>حذف تسجيلاتك</h1>
+    <p>رح نحذف كل تسجيلاتك من عنا خلال 3 أيام، وما منستخدمها بعدها. ما فيك ترجّعها بعد الطلب.</p>
+    <p class="soft">إذا كنت وافقت على النشر وانتشرت التسجيلات قبل طلبك، ما فينا نحذف النسخ اللي نزّلها غيرنا.</p>
+    <form class="box" id="f">
+      <label class="field"><span>رمزك</span><input type="text" name="code" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" value="${mine}" ${mine ? "readonly" : ""} required></label>
+      <button class="wide red">احذف تسجيلاتي</button>
+      <p class="msg bad" id="err" role="alert" hidden></p>
+    </form>
+    <button class="ghost wide" id="back">رجوع</button>`);
+  const f = document.getElementById("f"), err = document.getElementById("err"), btn = f.querySelector("button");
+  document.getElementById("back").onclick = () => { if (state) cardScreen(); else consentScreen(); };
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const code = f.code.value.trim().toLowerCase();
+    err.hidden = true;
+    if (!/^s[a-z0-9]{10}$/.test(code)) { err.textContent = "الرمز مو صحيح. لازم يكون 11 حرف ورقم، وبيبدا بحرف s."; err.hidden = false; return; }
+    btn.disabled = true; btn.textContent = "لحظة...";
+    try {
+      await uploadJson(`${code}/delete.json`, { speaker: code, requested_at: new Date().toISOString() });
+      if (state && state.id === code) { state = null; try { localStorage.removeItem(STORE); } catch { /* ignore */ } }
+      show(`<h1>وصل طلبك</h1><p>رح نحذف تسجيلات الرمز <b dir="ltr" class="num">${code}</b> خلال 3 أيام. ما في شي تاني لازم تعمله.</p>
+        <p class="soft">شكراً لوقتك.</p>`);
+    } catch {
+      err.textContent = "ما وصل الطلب. تأكد من الإنترنت وجرّب مرة تانية."; err.hidden = false;
+      btn.disabled = false; btn.textContent = "احذف تسجيلاتي";
+    }
+  };
 }
 
 // ---------- start ----------

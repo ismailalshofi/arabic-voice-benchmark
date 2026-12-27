@@ -4,7 +4,7 @@
 
 Speech-to-text models are usually compared by word error rate (WER). WER counts wrong words, but it does not tell you whether the task succeeded: one wrong word in a greeting is harmless, and one wrong word in the time ruins the booking. This benchmark measures the outcome a business cares about: **was the whole booking extracted correctly?**
 
-> **Status: in progress.** Recording closes on 3 January 2027. Results will be added here after that.
+> **Status: in progress.** Recording is still open. Results will be added here after it closes.
 
 ## Questions
 
@@ -97,7 +97,8 @@ Finished files are skipped, so you can stop and run a step again at any time.
 | `bench/compare_prompts.py` | Prompt 1 against prompt 2 on 32 test sentences, 3 runs each |
 | `bench/extract_v2.py`, `bench/score_prompts.py` | Prompt 1 against prompt 2 on the real clips |
 | `recorder/` | The recording page (plain HTML and JavaScript, uploads to Supabase) |
-| `supabase/setup.sql` | Storage rules for the recording page |
+| `supabase/setup.sql` | Storage rules and the participant counter for the recording page |
+| `tools/delete_requests.py` | Carries out the deletion requests sent from the recording page |
 
 ## Limits
 

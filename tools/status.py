@@ -50,7 +50,7 @@ if __name__ == '__main__':
             'الرمز': speaker.name,
             'الحالة': status,
             'التسجيلات': f"{len(clips)}/10",
-            'التفريغ': f"{texts}/20" if status == 'خلّص' else '-',
+            'التفريغ': f"{texts}/{10 * len(STT_MODELS)}" if status == 'خلّص' else '-',
             'العمر': profile['age'],
             'الجنس': GENDER.get(profile['gender'], '-'),
             'اللهجة': 'شامي' if profile['dialect'] == 'damascus' else 'غير شامي',
