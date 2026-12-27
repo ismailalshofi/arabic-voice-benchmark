@@ -1,0 +1,6 @@
+elevenlabs
+google-genai
+groq
+jiwer
+pydantic
+python-dotenv

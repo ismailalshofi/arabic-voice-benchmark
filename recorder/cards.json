@@ -1,0 +1,22 @@
+[
+  {"id": "c01", "group": "easy", "action": "book", "name": "سامر حداد", "service": "تنظيف أسنان", "day": "الخميس", "time": "15:30", "phone": null, "new_day": null, "new_time": null},
+  {"id": "c02", "group": "easy", "action": "book", "name": "هبة الخطيب", "service": "قص شعر", "day": "السبت", "time": "11:00", "phone": null, "new_day": null, "new_time": null},
+  {"id": "c03", "group": "easy", "action": "book", "name": "ماهر درويش", "service": "فحص نظر", "day": "الاثنين", "time": "16:00", "phone": null, "new_day": null, "new_time": null},
+  {"id": "c04", "group": "easy", "action": "book", "name": "لمى شاهين", "service": "جلسة مساج", "day": "الأربعاء", "time": "13:00", "phone": null, "new_day": null, "new_time": null},
+  {"id": "c05", "group": "hard_time", "action": "book", "name": "رنا قاسم", "service": "فحص عيون", "day": "الأحد", "time": "09:45", "phone": null, "new_day": null, "new_time": null},
+  {"id": "c06", "group": "hard_time", "action": "book", "name": "طارق العلي", "service": "تصليح غسالة", "day": "الثلاثاء", "time": "10:20", "phone": null, "new_day": null, "new_time": null},
+  {"id": "c07", "group": "hard_time", "action": "book", "name": "دانا يوسف", "service": "صبغة شعر", "day": "الجمعة", "time": "17:40", "phone": null, "new_day": null, "new_time": null},
+  {"id": "c08", "group": "hard_time", "action": "book", "name": "غسان مراد", "service": "فحص سيارة", "day": "السبت", "time": "08:35", "phone": null, "new_day": null, "new_time": null},
+  {"id": "c09", "group": "phone", "action": "book", "name": "ليلى نجار", "service": "تحليل دم", "day": "الثلاثاء", "time": "08:00", "phone": "0900123456", "new_day": null, "new_time": null},
+  {"id": "c10", "group": "phone", "action": "book", "name": "وائل منصور", "service": "صورة أشعة", "day": "الخميس", "time": "12:15", "phone": "0900718264", "new_day": null, "new_time": null},
+  {"id": "c11", "group": "phone", "action": "book", "name": "سلمى عباس", "service": "استشارة تغذية", "day": "الأحد", "time": "14:30", "phone": "0900350917", "new_day": null, "new_time": null},
+  {"id": "c12", "group": "phone", "action": "book", "name": "نبيل خوري", "service": "تنظيف سجاد", "day": "الاثنين", "time": "09:00", "phone": "0900482036", "new_day": null, "new_time": null},
+  {"id": "c13", "group": "change", "action": "change", "name": "كريم سلوم", "service": "طبيب أسنان", "day": "الاثنين", "time": "17:00", "phone": null, "new_day": "الأربعاء", "new_time": "18:15"},
+  {"id": "c14", "group": "change", "action": "change", "name": "ريم الأحمد", "service": "طبيب جلدية", "day": "الخميس", "time": "10:00", "phone": null, "new_day": "الأحد", "new_time": "12:45"},
+  {"id": "c15", "group": "change", "action": "change", "name": "فادي إبراهيم", "service": "علاج فيزيائي", "day": "السبت", "time": "14:00", "phone": null, "new_day": "الثلاثاء", "new_time": "15:30"},
+  {"id": "c16", "group": "change", "action": "change", "name": "نور الحسن", "service": "جلسة تصوير", "day": "الجمعة", "time": "16:00", "phone": null, "new_day": "السبت", "new_time": "17:10"},
+  {"id": "c17", "group": "cancel", "action": "cancel", "name": "جمانة صالح", "service": "تنظيف بشرة", "day": "الأربعاء", "time": "11:30", "phone": null, "new_day": null, "new_time": null},
+  {"id": "c18", "group": "cancel", "action": "cancel", "name": "باسل حمدان", "service": "صيانة مكيف", "day": "الأحد", "time": "13:20", "phone": null, "new_day": null, "new_time": null},
+  {"id": "c19", "group": "cancel", "action": "cancel", "name": "ميساء زيدان", "service": "فحص سمع", "day": "الاثنين", "time": "08:45", "phone": null, "new_day": null, "new_time": null},
+  {"id": "c20", "group": "cancel", "action": "cancel", "name": "عمر بركات", "service": "درس قيادة", "day": "الخميس", "time": "18:30", "phone": null, "new_day": null, "new_time": null}
+]

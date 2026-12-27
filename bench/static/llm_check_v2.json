@@ -1,0 +1,482 @@
+[
+  {
+    "id": "t01",
+    "style": "dialect",
+    "text": "مرحبا، بدي احجز قص شعر يوم السبت الساعة خمسة إلا تلت العصر، باسم ليلى منصور.",
+    "expected": {
+      "action": "book",
+      "name": "ليلى منصور",
+      "service": "قص شعر",
+      "phone": null,
+      "day": "السبت",
+      "time": "16:40",
+      "new_day": null,
+      "new_time": null
+    }
+  },
+  {
+    "id": "t01",
+    "style": "fusha",
+    "text": "مرحباً، أريد أن أحجز موعداً لقص الشعر يوم السبت الساعة الخامسة إلا ثلثاً عصراً، باسم ليلى منصور.",
+    "expected": {
+      "action": "book",
+      "name": "ليلى منصور",
+      "service": "قص شعر",
+      "phone": null,
+      "day": "السبت",
+      "time": "16:40",
+      "new_day": null,
+      "new_time": null
+    }
+  },
+  {
+    "id": "t02",
+    "style": "dialect",
+    "text": "يعطيك العافية، عندي موعد عند دكتور الأسنان التنين الساعة عشرة الصبح، وبدي غيرو للأربعا الساعة وحدة إلا ربع الضهر. اسمي سامي نجار.",
+    "expected": {
+      "action": "change",
+      "name": "سامي نجار",
+      "service": "طبيب أسنان",
+      "phone": null,
+      "day": "الاثنين",
+      "time": "10:00",
+      "new_day": "الأربعاء",
+      "new_time": "12:45"
+    }
+  },
+  {
+    "id": "t02",
+    "style": "fusha",
+    "text": "السلام عليكم، لدي موعد عند طبيب الأسنان يوم الاثنين الساعة العاشرة صباحاً، وأريد تغييره إلى يوم الأربعاء الساعة الواحدة إلا ربعاً ظهراً. اسمي سامي نجار.",
+    "expected": {
+      "action": "change",
+      "name": "سامي نجار",
+      "service": "طبيب أسنان",
+      "phone": null,
+      "day": "الاثنين",
+      "time": "10:00",
+      "new_day": "الأربعاء",
+      "new_time": "12:45"
+    }
+  },
+  {
+    "id": "t03",
+    "style": "dialect",
+    "text": "بدي موعد تنضيف بشرة يوم التلاتا الساعة وحدة إلا تلت المسا، الاسم هدى قباني.",
+    "expected": {
+      "action": "book",
+      "name": "هدى قباني",
+      "service": "تنظيف بشرة",
+      "phone": null,
+      "day": "الثلاثاء",
+      "time": "12:40",
+      "new_day": null,
+      "new_time": null
+    }
+  },
+  {
+    "id": "t03",
+    "style": "fusha",
+    "text": "أود حجز موعد لتنظيف البشرة يوم الثلاثاء الساعة الواحدة إلا ثلثاً مساءً، الاسم هدى قباني.",
+    "expected": {
+      "action": "book",
+      "name": "هدى قباني",
+      "service": "تنظيف بشرة",
+      "phone": null,
+      "day": "الثلاثاء",
+      "time": "12:40",
+      "new_day": null,
+      "new_time": null
+    }
+  },
+  {
+    "id": "t04",
+    "style": "dialect",
+    "text": "مرحبا، أنا رامي شحادة، بدي فحص نظر الخميس الساعة تنتين إلا خمسة الضهر.",
+    "expected": {
+      "action": "book",
+      "name": "رامي شحادة",
+      "service": "فحص نظر",
+      "phone": null,
+      "day": "الخميس",
+      "time": "13:55",
+      "new_day": null,
+      "new_time": null
+    }
+  },
+  {
+    "id": "t04",
+    "style": "fusha",
+    "text": "مرحباً، أنا رامي شحادة، أريد فحص نظر يوم الخميس الساعة الثانية إلا خمس دقائق ظهراً.",
+    "expected": {
+      "action": "book",
+      "name": "رامي شحادة",
+      "service": "فحص نظر",
+      "phone": null,
+      "day": "الخميس",
+      "time": "13:55",
+      "new_day": null,
+      "new_time": null
+    }
+  },
+  {
+    "id": "t05",
+    "style": "dialect",
+    "text": "عندي جلسة مساج الأحد الساعة خمسة المسا باسم نادر حلاق، فيك تخليها بنفس اليوم الساعة سبعة إلا عشرة المسا؟",
+    "expected": {
+      "action": "change",
+      "name": "نادر حلاق",
+      "service": "جلسة مساج",
+      "phone": null,
+      "day": "الأحد",
+      "time": "17:00",
+      "new_day": "الأحد",
+      "new_time": "18:50"
+    }
+  },
+  {
+    "id": "t05",
+    "style": "fusha",
+    "text": "لدي جلسة مساج يوم الأحد الساعة الخامسة مساءً باسم نادر حلاق، هل يمكن نقلها إلى يوم الأحد نفسه الساعة السابعة إلا عشر دقائق مساءً؟",
+    "expected": {
+      "action": "change",
+      "name": "نادر حلاق",
+      "service": "جلسة مساج",
+      "phone": null,
+      "day": "الأحد",
+      "time": "17:00",
+      "new_day": "الأحد",
+      "new_time": "18:50"
+    }
+  },
+  {
+    "id": "t06",
+    "style": "dialect",
+    "text": "صباح الخير، بدي صورة أشعة الأربعا الساعة تمانة ونص إلا خمسة الصبح، باسم مها درويش.",
+    "expected": {
+      "action": "book",
+      "name": "مها درويش",
+      "service": "صورة أشعة",
+      "phone": null,
+      "day": "الأربعاء",
+      "time": "08:25",
+      "new_day": null,
+      "new_time": null
+    }
+  },
+  {
+    "id": "t06",
+    "style": "fusha",
+    "text": "صباح الخير، أريد موعداً لصورة أشعة يوم الأربعاء الساعة الثامنة وخمس وعشرين دقيقة صباحاً، باسم مها درويش.",
+    "expected": {
+      "action": "book",
+      "name": "مها درويش",
+      "service": "صورة أشعة",
+      "phone": null,
+      "day": "الأربعاء",
+      "time": "08:25",
+      "new_day": null,
+      "new_time": null
+    }
+  },
+  {
+    "id": "t07",
+    "style": "dialect",
+    "text": "مرحبا معلم، بدي حدا يصلحلي الغسالة السبت الساعة تلاتة ونص وخمسة العصر، أنا زياد عمران.",
+    "expected": {
+      "action": "book",
+      "name": "زياد عمران",
+      "service": "تصليح غسالة",
+      "phone": null,
+      "day": "السبت",
+      "time": "15:35",
+      "new_day": null,
+      "new_time": null
+    }
+  },
+  {
+    "id": "t07",
+    "style": "fusha",
+    "text": "مرحباً، أحتاج إلى تصليح غسالة يوم السبت الساعة الثالثة وخمس وثلاثين دقيقة عصراً، أنا زياد عمران.",
+    "expected": {
+      "action": "book",
+      "name": "زياد عمران",
+      "service": "تصليح غسالة",
+      "phone": null,
+      "day": "السبت",
+      "time": "15:35",
+      "new_day": null,
+      "new_time": null
+    }
+  },
+  {
+    "id": "t08",
+    "style": "dialect",
+    "text": "بدي احجز صبغة شعر الجمعة الساعة طنعش وتلت الضهر، اسمي رولا حمصي.",
+    "expected": {
+      "action": "book",
+      "name": "رولا حمصي",
+      "service": "صبغة شعر",
+      "phone": null,
+      "day": "الجمعة",
+      "time": "12:20",
+      "new_day": null,
+      "new_time": null
+    }
+  },
+  {
+    "id": "t08",
+    "style": "fusha",
+    "text": "أريد حجز موعد لصبغة شعر يوم الجمعة الساعة الثانية عشرة والثلث ظهراً، اسمي رولا حمصي.",
+    "expected": {
+      "action": "book",
+      "name": "رولا حمصي",
+      "service": "صبغة شعر",
+      "phone": null,
+      "day": "الجمعة",
+      "time": "12:20",
+      "new_day": null,
+      "new_time": null
+    }
+  },
+  {
+    "id": "t09",
+    "style": "dialect",
+    "text": "لو سمحت بدي الغي موعد العلاج الفيزيائي تبع التنين الساعة تسعة وتلت الصبح، باسم أيمن سعيد.",
+    "expected": {
+      "action": "cancel",
+      "name": "أيمن سعيد",
+      "service": "علاج فيزيائي",
+      "phone": null,
+      "day": "الاثنين",
+      "time": "09:20",
+      "new_day": null,
+      "new_time": null
+    }
+  },
+  {
+    "id": "t09",
+    "style": "fusha",
+    "text": "من فضلك، أريد إلغاء موعد العلاج الفيزيائي يوم الاثنين الساعة التاسعة والثلث صباحاً، باسم أيمن سعيد.",
+    "expected": {
+      "action": "cancel",
+      "name": "أيمن سعيد",
+      "service": "علاج فيزيائي",
+      "phone": null,
+      "day": "الاثنين",
+      "time": "09:20",
+      "new_day": null,
+      "new_time": null
+    }
+  },
+  {
+    "id": "t10",
+    "style": "dialect",
+    "text": "بدي حدا ينضف السجاد التلاتا الساعة ستة إلا ربع المسا، باسم سوسن خليل.",
+    "expected": {
+      "action": "book",
+      "name": "سوسن خليل",
+      "service": "تنظيف سجاد",
+      "phone": null,
+      "day": "الثلاثاء",
+      "time": "17:45",
+      "new_day": null,
+      "new_time": null
+    }
+  },
+  {
+    "id": "t10",
+    "style": "fusha",
+    "text": "أريد حجز خدمة تنظيف سجاد يوم الثلاثاء الساعة السادسة إلا ربعاً مساءً، باسم سوسن خليل.",
+    "expected": {
+      "action": "book",
+      "name": "سوسن خليل",
+      "service": "تنظيف سجاد",
+      "phone": null,
+      "day": "الثلاثاء",
+      "time": "17:45",
+      "new_day": null,
+      "new_time": null
+    }
+  },
+  {
+    "id": "t11",
+    "style": "dialect",
+    "text": "يعطيك العافية، بدي فحص سيارة الأحد الساعة عشرة إلا تلت، الاسم باسم حيدر.",
+    "expected": {
+      "action": "book",
+      "name": "باسم حيدر",
+      "service": "فحص سيارة",
+      "phone": null,
+      "day": "الأحد",
+      "time": "09:40",
+      "new_day": null,
+      "new_time": null
+    }
+  },
+  {
+    "id": "t11",
+    "style": "fusha",
+    "text": "مرحباً، أريد حجز فحص سيارة يوم الأحد الساعة العاشرة إلا ثلثاً، الاسم باسم حيدر.",
+    "expected": {
+      "action": "book",
+      "name": "باسم حيدر",
+      "service": "فحص سيارة",
+      "phone": null,
+      "day": "الأحد",
+      "time": "09:40",
+      "new_day": null,
+      "new_time": null
+    }
+  },
+  {
+    "id": "t12",
+    "style": "dialect",
+    "text": "بدي موعد استشارة تغذية الخميس الساعة أربعة وعشر دقايق العصر، أنا لينا شامي.",
+    "expected": {
+      "action": "book",
+      "name": "لينا شامي",
+      "service": "استشارة تغذية",
+      "phone": null,
+      "day": "الخميس",
+      "time": "16:10",
+      "new_day": null,
+      "new_time": null
+    }
+  },
+  {
+    "id": "t12",
+    "style": "fusha",
+    "text": "أريد موعداً لاستشارة تغذية يوم الخميس الساعة الرابعة وعشر دقائق عصراً، أنا لينا شامي.",
+    "expected": {
+      "action": "book",
+      "name": "لينا شامي",
+      "service": "استشارة تغذية",
+      "phone": null,
+      "day": "الخميس",
+      "time": "16:10",
+      "new_day": null,
+      "new_time": null
+    }
+  },
+  {
+    "id": "v01",
+    "style": "dialect",
+    "text": "المكيف عندي ما عم يبرّد، بدي حدا يجي يشوفو الأحد الساعة إيداعش الصبح، أنا طلال يونس.",
+    "expected": {
+      "action": "book",
+      "name": "طلال يونس",
+      "service": "صيانة مكيف",
+      "phone": null,
+      "day": "الأحد",
+      "time": "11:00",
+      "new_day": null,
+      "new_time": null
+    }
+  },
+  {
+    "id": "v01",
+    "style": "fusha",
+    "text": "المكيف لدي لا يبرّد، وأحتاج إلى من يفحصه ويصلحه يوم الأحد الساعة الحادية عشرة صباحاً، أنا طلال يونس.",
+    "expected": {
+      "action": "book",
+      "name": "طلال يونس",
+      "service": "صيانة مكيف",
+      "phone": null,
+      "day": "الأحد",
+      "time": "11:00",
+      "new_day": null,
+      "new_time": null
+    }
+  },
+  {
+    "id": "v02",
+    "style": "dialect",
+    "text": "بدي موعد عند دكتور الجلد التلاتا الساعة خمسة المسا، باسم سهى عطار.",
+    "expected": {
+      "action": "book",
+      "name": "سهى عطار",
+      "service": "طبيب جلدية",
+      "phone": null,
+      "day": "الثلاثاء",
+      "time": "17:00",
+      "new_day": null,
+      "new_time": null
+    }
+  },
+  {
+    "id": "v02",
+    "style": "fusha",
+    "text": "أريد موعداً عند اختصاصي الأمراض الجلدية يوم الثلاثاء الساعة الخامسة مساءً، باسم سهى عطار.",
+    "expected": {
+      "action": "book",
+      "name": "سهى عطار",
+      "service": "طبيب جلدية",
+      "phone": null,
+      "day": "الثلاثاء",
+      "time": "17:00",
+      "new_day": null,
+      "new_time": null
+    }
+  },
+  {
+    "id": "v03",
+    "style": "dialect",
+    "text": "بدي حدا يصلحلي التلفزيون التنين الساعة تلاتة العصر، أنا فراس نعمة.",
+    "expected": {
+      "action": "book",
+      "name": "فراس نعمة",
+      "service": null,
+      "phone": null,
+      "day": "الاثنين",
+      "time": "15:00",
+      "new_day": null,
+      "new_time": null
+    }
+  },
+  {
+    "id": "v03",
+    "style": "fusha",
+    "text": "أريد تصليح التلفاز يوم الاثنين الساعة الثالثة عصراً، أنا فراس نعمة.",
+    "expected": {
+      "action": "book",
+      "name": "فراس نعمة",
+      "service": null,
+      "phone": null,
+      "day": "الاثنين",
+      "time": "15:00",
+      "new_day": null,
+      "new_time": null
+    }
+  },
+  {
+    "id": "v04",
+    "style": "dialect",
+    "text": "مرحبا، بدي موعد حلاقة السبت الساعة ستة المسا، باسم وليد زين.",
+    "expected": {
+      "action": "book",
+      "name": "وليد زين",
+      "service": "قص شعر",
+      "phone": null,
+      "day": "السبت",
+      "time": "18:00",
+      "new_day": null,
+      "new_time": null
+    }
+  },
+  {
+    "id": "v04",
+    "style": "fusha",
+    "text": "مرحباً، أريد حجز موعد للحلاقة يوم السبت الساعة السادسة مساءً، باسم وليد زين.",
+    "expected": {
+      "action": "book",
+      "name": "وليد زين",
+      "service": "قص شعر",
+      "phone": null,
+      "day": "السبت",
+      "time": "18:00",
+      "new_day": null,
+      "new_time": null
+    }
+  }
+]
