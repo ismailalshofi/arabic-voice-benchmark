@@ -17,19 +17,19 @@ Speech-to-text models are usually compared by word error rate (WER). WER counts 
 
 ```
 card  →  speaker records it twice  →  speech-to-text  →  LLM  →  JSON  →  score
-         (MSA and Damascene)          (2 models)        (fixed)          (against the card)
+         (MSA and Damascene)          (3 models)        (fixed)          (against the card)
 ```
 
 1. **Cards.** 20 booking requests (`recorder/cards.json`) with invented names and phone numbers: easy bookings, hard times, phone numbers, changes and cancellations.
 2. **Recording.** Each speaker gets 5 cards and says each one in MSA and in Damascene Arabic, in their own words, on their own phone: 10 clips per speaker.
 3. **Listening.** Every clip is checked by ear. If the speaker said something different from the card, the expected answer is changed to what they really said.
-4. **Transcription.** Both models get the same 16 kHz mono audio.
+4. **Transcription.** All models get the same 16 kHz mono audio.
 5. **Extraction.** One fixed LLM turns each transcript into a booking. It never sees the card.
 6. **Scoring.** A booking is correct only if **every field** is correct.
 
 | Part | Model |
 |---|---|
-| Speech-to-text | Whisper large-v3 (Groq), Scribe v3 (ElevenLabs) |
+| Speech-to-text | Whisper large-v3 (Groq), Scribe v3 (ElevenLabs), MAI-Transcribe 2.5 (Microsoft, through OpenRouter) |
 | Extraction | `gemini-3.5-flash-lite`, temperature 0, JSON schema output |
 
 ### Example
@@ -61,7 +61,7 @@ A `change` request and the answer the system should return:
 
 ## Run it
 
-You need Python 3.13, [ffmpeg](https://ffmpeg.org) on your PATH, and API keys for Groq, ElevenLabs and Gemini.
+You need Python 3.13, [ffmpeg](https://ffmpeg.org) on your PATH, and API keys for Groq, ElevenLabs, OpenRouter and Gemini.
 
 ```bash
 python -m venv .venv

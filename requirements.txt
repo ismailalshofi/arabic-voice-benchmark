@@ -1,6 +1,7 @@
 elevenlabs
 google-genai
 groq
+httpx
 jiwer
 pydantic
 python-dotenv

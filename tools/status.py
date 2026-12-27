@@ -11,7 +11,7 @@ from pathlib import Path
 
 TESTS = ['sm2f8d6sh4v']  # our own test, not a real person
 GENDER = {'male': 'ذكر', 'female': 'أنثى', 'na': '-'}
-STT_MODELS = ['whisper-large-v3', 'scribe-v3']
+STT_MODELS = ['whisper-large-v3', 'scribe-v3', 'mai-transcribe-2.5']
 
 
 def read_json(path):

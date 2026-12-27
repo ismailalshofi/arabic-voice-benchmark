@@ -13,9 +13,12 @@ logging.basicConfig(
 logging.getLogger("httpx").setLevel(logging.WARNING)
 log = logging.getLogger("stt")
 
+import base64
 import json
 import time
 from pathlib import Path
+
+import httpx
 from elevenlabs import ElevenLabs
 from groq import Groq
 from dotenv import load_dotenv
@@ -24,7 +27,7 @@ from prepare import to_wav
 load_dotenv()
 
 # Supported STT models
-STT_MODELS = ['whisper-large-v3', 'scribe-v3']
+STT_MODELS = ['whisper-large-v3', 'scribe-v3', 'mai-transcribe-2.5']
 
 # Initialize Groq and Elevenlabs
 client = Groq(max_retries=0)
@@ -46,7 +49,26 @@ def transcribe(dir: str, model):
             language='ar',
             response_format="verbose_json",
             )
-            return res
+            return res.text, res.model_dump(mode="json")
+    
+    elif model == 'mai-transcribe-2.5':
+        
+        # Microsoft's model, through OpenRouter
+        with open(dir, "rb") as f:
+            audio = base64.b64encode(f.read()).decode()
+        res = httpx.post(
+            "https://openrouter.ai/api/v1/audio/transcriptions",
+            headers={"Authorization": f"Bearer {os.getenv('OPEN_ROUTER_API_KEY')}"},
+            json={
+                "model": "microsoft/mai-transcribe-2.5",
+                "language": "ar",
+                "temperature": 0,
+                "input_audio": {"data": audio, "format": "wav"},
+            },
+            timeout=60,
+        )
+        res.raise_for_status()
+        return res.json()["text"], res.json()
     
     else:
         with open(dir, "rb") as f:
@@ -56,7 +78,7 @@ def transcribe(dir: str, model):
                 language_code='ar',
                 tag_audio_events=False
                 )
-            return res
+            return res.text, res.model_dump(mode="json")
             
 if __name__ == "__main__":
     
@@ -102,7 +124,7 @@ if __name__ == "__main__":
                         time.sleep(6)
                         
                     start = time.perf_counter()
-                    res = transcribe(wav_file, model)
+                    text, raw = transcribe(wav_file, model)
                     end = time.perf_counter() - start
                 except Exception as e:
                     log.error(f"{tag} | {model} | {e}")
@@ -115,11 +137,11 @@ if __name__ == "__main__":
                     "card": card,
                     "style": style,
                     "take": take,
-                    "content": res.text,
+                    "content": text,
                     "latency": end,
                     "audio_seconds": round(audio_seconds(wav_file), 2),
                     "date": datetime.now().isoformat(timespec="seconds"),
-                    "raw": res.model_dump(mode="json"),
+                    "raw": raw,
                 }
             
 
