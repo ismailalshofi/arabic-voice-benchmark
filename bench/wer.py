@@ -6,7 +6,7 @@ from pathlib import Path
 
 import jiwer
 
-STT_MODELS = ['scribe-v3', 'whisper-large-v3']
+STT_MODELS = ['scribe-v3', 'mai-transcribe-2.5', 'whisper-large-v3']
 
 # Clear typing mistakes in the handwritten file
 TYPOS = {'اربد': 'اريد', 'لتصيلح': 'لتصليح', 'طيب الجلدية': 'طبيب الجلدية',

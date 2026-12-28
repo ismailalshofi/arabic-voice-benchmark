@@ -2,6 +2,8 @@
 
 python tools/delete_requests.py          shows who asked and what would be deleted
 python tools/delete_requests.py --yes    deletes it, from this computer and from Supabase
+
+Add a speaker code to handle only that speaker: python tools/delete_requests.py <code> --yes
 """
 import re
 import shutil
@@ -13,9 +15,10 @@ if __name__ == '__main__':
 
     base, key = connect()
     really = '--yes' in sys.argv
+    only = [arg for arg in sys.argv[1:] if arg != '--yes']
     requests = 0
 
-    for speaker in list_all(base, key, ""):
+    for speaker in only or list_all(base, key, ""):
         if not re.fullmatch(r"s[a-z0-9]{10}", speaker):
             continue
         names = list_all(base, key, speaker)

@@ -9,6 +9,10 @@ from check_llm import ask
 from static.extractor_prompt_v2 import PROMPT_VERSION, SYSTEM_PROMPT
 
 
+# The prompt experiment started with these two models
+STT_MODELS = ["scribe-v3", "whisper-large-v3"]
+
+
 if __name__ == '__main__':
 
     root = Path(__file__).resolve().parent.parent
@@ -17,7 +21,7 @@ if __name__ == '__main__':
     # "python bench/extract_v2.py <speaker> ..." runs only these speakers
     speakers = sys.argv[1:]
 
-    for stt_model in sorted((root / "results/transcripts").iterdir()):
+    for stt_model in [root / "results/transcripts" / name for name in STT_MODELS]:
         for speaker in sorted(stt_model.iterdir()):
             if speakers and speaker.name not in speakers:
                 continue
