@@ -41,7 +41,7 @@ if __name__ == '__main__':
                         "reading": 'list' if speaker in list_readers else 'natural',
                         "v1": wrong['v1'], "v2": wrong['v2'], "text": new['input']})
 
-    for model in ['scribe-v3', 'whisper-large-v3']:
+    for model in ['scribe-v3', 'mai-transcribe-2.5', 'whisper-large-v3']:
         for reading in ['natural', 'list']:
             for style in ['fusha', 'dialect']:
                 clips = [r for r in results if (r['stt_model'], r['reading'], r['style']) == (model, reading, style)]

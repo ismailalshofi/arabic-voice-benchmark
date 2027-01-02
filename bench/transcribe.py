@@ -86,8 +86,8 @@ if __name__ == "__main__":
     
     for speaker in (root / "data/raw").iterdir():
         
-        # Check if the speaker actually finished the 5 recordings 
-        if not (speaker / "done.json").exists():
+        # The study is about the Damascene dialect only
+        if json.loads((speaker / "profile.json").read_text(encoding="utf-8"))["dialect"] != "damascus":
             continue
 
         latest = {}
@@ -97,6 +97,10 @@ if __name__ == "__main__":
             # Break down the clip name and build the latest dict         
             card, style, take = clip.stem.split('_')
             latest[(card, style)] = clip
+        
+        # Keep a card only if it was recorded in both styles, even if the speaker didn't finish the 5 cards
+        latest = {(card, style): clip for (card, style), clip in latest.items()
+                  if (card, "fusha") in latest and (card, "dialect") in latest}
         
         for i, ((card, style), clip) in enumerate(latest.items(), 1):
             

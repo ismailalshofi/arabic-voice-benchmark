@@ -27,21 +27,17 @@ as $$
     from storage.objects
     where bucket_id = 'recordings'
   ),
-  finished as (
-    select speaker from files
-    where file = 'done.json'
+  -- everyone who saved at least one recording, finished or not; opening the page is not enough
+  clips as (
+    select distinct speaker, split_part(file, '_t', 1) as clip   -- a card recorded again counts once
+    from files
+    where file ~ '^c[0-9]{2}_'
       and speaker not in (select speaker from files where file = 'delete.json')
       and speaker not in ('stest000000', 's7keb6n63fd', 'sm2f8d6sh4v')   -- our own tests
   )
-  select json_build_object(
-    'people', (select count(*) from finished),
-    -- a card recorded again counts once
-    'clips', (select count(distinct (speaker, split_part(file, '_t', 1)))
-              from files join finished using (speaker)
-              where file ~ '^c[0-9]{2}_')
-  );
+  select json_build_object('people', (select count(distinct speaker) from clips),
+                           'clips', (select count(*) from clips));
 $$;
-
 revoke all on function public.study_counts() from public;
 grant execute on function public.study_counts() to anon;
 

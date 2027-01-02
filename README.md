@@ -56,7 +56,8 @@ A `change` request and the answer the system should return:
 - If the speaker corrects themselves, the last thing they said counts.
 - If the transcript is right and the JSON is wrong, it is an LLM error.
 - Speakers who read the card aloud like a list are reported separately from those who spoke naturally.
-- The main result uses extraction prompt version 1, frozen before the main run. Prompt version 2 is a separate experiment: it was tuned on the first 10 speakers, so only later speakers are a fair test of it.
+- A card counts only if the same speaker recorded it in both styles. Speakers who stopped before the fifth card are included with the cards they completed. This was decided on 2 January 2027, before any of their clips were processed. Until then only speakers who finished all five cards were included.
+- The main result uses extraction prompt version 1, frozen before the main run. Prompt version 2 is a separate experiment: it was tuned on the first speakers, so only speakers processed after it was frozen are a fair test of it.
 - WER is computed on a random sample of clips transcribed by hand, with and without normalising dialect spelling.
 
 ## Run it
@@ -74,7 +75,7 @@ The recordings are private and are not in this repository. To use your own, put 
 
 ```
 data/raw/<speaker>/<card>_<style>_t<take>.webm     c07_dialect_t1.webm, c07_fusha_t1.webm
-data/raw/<speaker>/done.json                       marks a finished speaker (its content is not read)
+data/raw/<speaker>/profile.json                    {"dialect": "damascus"}, other dialects are skipped
 data/checks.csv       speaker,card,style,field,said,note    what the speaker said differently from the card
 data/speakers.csv     speaker,reading,note                  reading = list for speakers who read the card aloud
 data/wer-reference.csv    speaker,card,style,text    hand-written transcripts, only for wer.py

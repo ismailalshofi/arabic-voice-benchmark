@@ -9,8 +9,8 @@ from check_llm import ask
 from static.extractor_prompt_v2 import PROMPT_VERSION, SYSTEM_PROMPT
 
 
-# The prompt experiment started with these two models
-STT_MODELS = ["scribe-v3", "whisper-large-v3"]
+# MAI was added to the prompt experiment on 29 December
+STT_MODELS = ["scribe-v3", "whisper-large-v3", "mai-transcribe-2.5"]
 
 
 if __name__ == '__main__':
